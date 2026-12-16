@@ -1,5 +1,6 @@
 image:
-  repository: ghcr.io/josh/mqtt2nats
+  # No image is published. Build one from the Dockerfile and push it to your own registry.
+  repository: mqtt2nats
   tag: ""
   pullPolicy: IfNotPresent
 

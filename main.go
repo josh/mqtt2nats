@@ -11,7 +11,7 @@ import (
 	"syscall"
 )
 
-const version = "0.1.4"
+const version = "0.1.5"
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "version" {

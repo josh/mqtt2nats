@@ -48,12 +48,10 @@ func (b *Bridge) connectMQTT(ctx context.Context) (*autopaho.ConnectionManager, 
 		OnConnectError: func(err error) {
 			b.log.Warn("mqtt connect error", "err", err)
 		},
-		ClientConfig: paho.ClientConfig{
-			ClientID:                   b.cfg.MQTT.ClientID,
-			EnableManualAcknowledgment: true,
-			OnPublishReceived: []func(paho.PublishReceived) (bool, error){
-				b.handleMQTT,
-			},
+		ClientID:                   b.cfg.MQTT.ClientID,
+		EnableManualAcknowledgment: true,
+		OnPublishReceived: []func(paho.PublishReceived) (bool, error){
+			b.handleMQTT,
 		},
 	}
 

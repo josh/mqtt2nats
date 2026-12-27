@@ -134,9 +134,7 @@ func (e *testEnv) mqttClient(t *testing.T, clientID string, onPub func(*paho.Pub
 		ServerUrls:                    []*url.URL{u},
 		KeepAlive:                     10,
 		CleanStartOnInitialConnection: true,
-		ClientConfig: paho.ClientConfig{
-			ClientID: clientID,
-		},
+		ClientID:                      clientID,
 	}
 	if onPub != nil {
 		cfg.OnPublishReceived = []func(paho.PublishReceived) (bool, error){

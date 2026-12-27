@@ -63,7 +63,7 @@ func mqttToNATSSubjectConversion(mt []byte) ([]byte, error) {
 	}
 
 	end := len(mt) - 1
-	for i := 0; i < len(mt); i++ {
+	for i := range mt {
 		switch mt[i] {
 		case mqttTopicLevelSep:
 			if i == 0 || res[j-1] == natsTokenSep {
